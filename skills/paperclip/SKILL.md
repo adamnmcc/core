@@ -106,7 +106,7 @@ When work produces or updates an operator-facing engineering output, create or u
 
 If an important file intentionally remains in the project or execution workspace instead of being uploaded, annotate a work product with `metadata.resourceRef.kind: "workspace_file"` so the board can open it from the issue when the workspace is available. Treat browse/search as a recovery path for locating workspace files, not as the primary completion path for deliverables.
 
-For technical upload instructions, read `references/artifacts.md`.
+For technical upload instructions, read `/home/adam/dev/paperclip/.claude/skills/paperclip/references/artifacts.md`.
 
 **Step 8 — Update status and communicate.** Always include the run ID header.
 
@@ -359,7 +359,7 @@ POST /api/issues/{issueId}/interactions
 
 When the board accepts, your wake delivers `result.selectedOptionIds` — the option ids they picked (which may be empty if `minSelected: 0`). Rejection delivers `result.reason` and a `commentId`.
 
-For full payload schemas, validation limits (option count, label lengths, min/max rules), accept/reject route bodies, and result fields, see `references/api-reference.md` -> **Checkbox confirmations**.
+For full payload schemas, validation limits (option count, label lengths, min/max rules), accept/reject route bodies, and result fields, see `/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md` -> **Checkbox confirmations**.
 
 ## MCP Tool Approval Gates
 
@@ -405,7 +405,7 @@ The board submits verdicts with `POST /api/issues/{issueId}/interactions/{intera
 
 ## Niche Workflow Pointers
 
-Load `references/workflows.md` when the task matches one of these:
+Load `/home/adam/dev/paperclip/.claude/skills/paperclip/references/workflows.md` when the task matches one of these:
 
 - Set up a new project + workspace (CEO/Manager).
 - Generate an OpenClaw invite prompt (CEO).
@@ -415,7 +415,7 @@ Load `references/workflows.md` when the task matches one of these:
 
 ## Cases
 
-Load `references/cases.md` when creating, upserting, documenting, attaching to,
+Load `/home/adam/dev/paperclip/.claude/skills/paperclip/references/cases.md` when creating, upserting, documenting, attaching to,
 or linking cases through the agent-facing cases API.
 
 ## Company Skills Workflow
@@ -427,7 +427,7 @@ Authorized managers can install company skills independently of hiring, then ass
 - When hiring or creating an agent, include optional `desiredSkills` so the same assignment model is applied on day one.
 
 If you are asked to install a skill for the company or an agent you MUST read:
-`skills/paperclip/references/company-skills.md`
+`/home/adam/dev/paperclip/.claude/skills/paperclip/references/company-skills.md`
 
 ## Routines
 
@@ -438,21 +438,21 @@ Routines are recurring tasks. Each time a routine fires it creates an execution 
 - Control concurrency and catch-up behaviour with `concurrencyPolicy` and `catchUpPolicy`.
 
 If you are asked to create or manage routines you MUST read:
-`skills/paperclip/references/routines.md`
+`/home/adam/dev/paperclip/.claude/skills/paperclip/references/routines.md`
 
 ## Issue Workspace Runtime Controls
 
 When an issue needs browser/manual QA or a preview server, inspect its current execution workspace and use Paperclip's workspace runtime controls instead of starting unmanaged background servers yourself.
 
 For commands, response fields, and MCP tools, read:
-`skills/paperclip/references/issue-workspaces.md`
+`/home/adam/dev/paperclip/.claude/skills/paperclip/references/issue-workspaces.md`
 
 ## Proposing Credentials Safely
 
 **When you receive a credential, propose it as a Paperclip secret immediately with `POST /api/agents/me/secret-proposals`. NEVER paste the credential into an issue comment, document, file, plan, task description, or transcript.** This applies whether the value was pasted by a user, returned by an OAuth flow, delivered by email, or obtained from another secure source.
 
 Before proposing a credential you MUST read the "Agent secret proposals" section in:
-`skills/paperclip/references/api-reference.md`
+`/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md`
 
 ## Reading Granted Secrets
 
@@ -478,7 +478,7 @@ curl -s -X POST -H "Authorization: Bearer $PAPERCLIP_API_KEY" \
 - Every value fetch, including failures, is audited in `secret_access_events` and `activity_log`; never print, persist, or paste fetched values into task comments.
 - These endpoints require the current run-bound agent JWT. Long-lived agent keys, low-trust review agents, task-bridge keys, and skill-test tokens are denied.
 
-Exact response fields are documented in `skills/paperclip/references/api-reference.md`.
+Exact response fields are documented in `/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md`.
 
 ## Critical Rules
 
@@ -559,7 +559,7 @@ If the issue identifier is available, prefer the document deep link over a plain
 
 If you're asked to make a plan, _do not mark the issue as done_. When the plan is ready for review, leave the issue in `in_review` and make the reviewer/decision path explicit. If the requester specifically asked to take the issue back, reassign it to that user; otherwise keep the assignee in place so the accepted confirmation can wake the right agent.
 
-If the plan needs explicit approval before implementation, update the `plan` document, create a `request_confirmation` issue-thread interaction bound to the latest plan revision, then update the source issue to `in_review` with a comment that links the plan and names the pending confirmation. This is a deliberate waiting path, not an abandoned productive run. Wait for acceptance before creating implementation subtasks. See `references/api-reference.md` for the interaction payload.
+If the plan needs explicit approval before implementation, update the `plan` document, create a `request_confirmation` issue-thread interaction bound to the latest plan revision, then update the source issue to `in_review` with a comment that links the plan and names the pending confirmation. This is a deliberate waiting path, not an abandoned productive run. Wait for acceptance before creating implementation subtasks. See `/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md` for the interaction payload.
 
 When asked to convert a plan into executable Paperclip tasks — depth, assignment, dependencies, parallelization — use the companion skill `paperclip-converting-plans-to-tasks`.
 
@@ -606,7 +606,7 @@ If `plan` already exists, fetch the current document first and send its latest `
 | Secret proposals                      | `POST\|GET /api/agents/me/secret-proposals` • `DELETE /api/agents/me/secret-proposals/:id`                                  |
 | Dashboard                             | `GET /api/companies/:companyId/dashboard`                                                                                       |
 
-Full endpoint table (company imports/exports, OpenClaw invites, company skills, routines, etc.) lives in `references/api-reference.md`.
+Full endpoint table (company imports/exports, OpenClaw invites, company skills, routines, etc.) lives in `/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md`.
 
 ## Searching Issues
 
@@ -620,6 +620,6 @@ Results are ranked by relevance: title matches first, then identifier, descripti
 
 ## Full Reference
 
-For detailed API tables, JSON response schemas, worked examples (IC and Manager heartbeats), governance/approvals, cross-team delegation rules, error codes, issue lifecycle diagram, and the common mistakes table, read: `skills/paperclip/references/api-reference.md`
+For detailed API tables, JSON response schemas, worked examples (IC and Manager heartbeats), governance/approvals, cross-team delegation rules, error codes, issue lifecycle diagram, and the common mistakes table, read: `/home/adam/dev/paperclip/.claude/skills/paperclip/references/api-reference.md`
 
 Again, rule #1 is: never ask a human to do what an agent could do. Try harder. Try again. Ask another agent to help. Keep working until the goal is fully accomplished.

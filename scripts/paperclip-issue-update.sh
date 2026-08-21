@@ -87,8 +87,8 @@ payload="$(
     --arg status "$status" \
     --arg comment "$comment" \
     '
-      (if $status == "" then {} else {status: $status} end) +
-      (if $comment == "" then {} else {comment: $comment} end)
+      (if $status != "" then {status: $status} else {} end) +
+      (if $comment != "" then {comment: $comment} else {} end)
     '
 )"
 
